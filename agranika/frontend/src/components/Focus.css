@@ -1,0 +1,239 @@
+/* ===== Focus Page ===== */
+.focus-page {
+  padding: 2rem;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.focus-header-box {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 3rem;
+  justify-content: center;
+}
+
+.focus-header-box h1 { font-size: 2.5rem; font-weight: bold; color: #020202; }
+
+.focus-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  justify-items: center;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.focus-card {
+  background: #99f7aa67;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  width: 100%;
+  max-width: 300px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.focus-card.fade-in { opacity: 1; transform: translateY(0); }
+
+.focus-card .icon img { width: 50px; height: 50px; }
+
+.focus-card h3 { font-size: 1.2rem; font-weight: bold; margin: 0; }
+
+.focus-card .summary { font-size: 0.95rem; color: #555; }
+
+.learn-btn {
+  margin-top: auto;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  border: 1px solid #000;
+  background: none;
+  color: #000;
+  border-radius: 20px;
+  align-self: center;
+  transition: all 0.3s ease;
+}
+
+.learn-btn:hover { background: #016b1f; color: #fff; }
+
+.focus-card.selected {
+  background-color: #4caf50;
+  color: #fff;
+}
+
+.focus-card.selected .learn-btn { border-color: white; color: white; }
+
+.focus-card.selected .summary { color: #f0f0f0; }
+
+/* ===== Subpages ===== */
+.subpage {
+  padding: 3rem;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+.subpage-content {
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.subpage-img {
+  width: 1000px;
+  max-width: 100%;
+  border-radius: 10px;
+}
+
+.subpage p {
+  flex: 1;
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 2rem;
+}
+
+.subpage button {
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  border: 1px solid #000;
+  background: none;
+  color: #000;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.subpage button:hover {
+  background: #016b1f;
+  color: #fff;
+}
+
+/* Hover lift effect */
+.focus-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 50px 100px rgba(222, 127, 127, 0.15);
+}
+
+/* Responsive Subpages */
+@media (max-width: 600px) {
+  .subpage-content {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .subpage-img { margin-bottom: 1rem; }
+  .subpage p { text-align: center; }
+}
+
+.focus-image {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.focus-image img {
+  width: 52%;
+  max-width: 1000px;
+  border-radius: 25px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+/* মেইন কন্টেইনার */
+.focus-detail-page {
+  padding: 40px 5%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* গ্রিড লেআউট: ছবিটি বামে, টেক্সট ডানে */
+.subpage-content {
+  display: grid;
+  grid-template-columns: 80% 55%; /* বামে ছবির জন্য ৪৫%, ডানে টেক্সটের জন্য ৫০% */
+  gap: 5%;
+  align-items: start; /* সব ওপরের দিকে সমান থাকবে */
+}
+
+/* ছবি বক্স */
+.detail-image-box img {
+  width: 100%;
+  border-radius: 20px;
+  display: block;
+}
+
+/* টেক্সট বক্স */
+.detail-text-box {
+  display: flex;
+  flex-direction: column;
+}
+
+/* পয়েন্ট লিস্ট নিচে নিচে সাজানো */
+.detail-points {
+  display: flex;
+  flex-direction: column; /* এটি নিশ্চিত করে পয়েন্টগুলো নিচে নিচে থাকবে */
+  gap: 25px;
+  margin-top: 30px;
+}
+
+/* প্রতিটি পয়েন্ট আইটেম */
+.detail-point-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+/* গোল নাম্বার */
+.point-number {
+  background-color: #e8f5e9; /* হালকা সবুজ ব্যাকগ্রাউন্ড */
+  color: #2e7d32;           /* গাঢ় সবুজ টেক্সট */
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+/* পয়েন্টগুলোর লিস্ট কন্টেইনার */
+.detail-points {
+  display: flex !important; /* !important দিয়ে অন্য কোনো স্টাইলকে ব্লক করা হয়েছে */
+  flex-direction: column !important;
+  gap: 25px !important;
+  width: 100% !important;
+  margin-top: 30px !important;
+}
+
+/* প্রতিটি পয়েন্ট আইটেম */
+.detail-point-item {
+  display: flex !important;
+  flex-direction: row !important; /* নাম্বার এবং লেখা পাশাপাশি থাকবে */
+  align-items: flex-start !important;
+  gap: 20px !important;
+  width: 100% !important;
+}
+
+/* গোল নাম্বার */
+.point-number {
+  background-color: #e8f5e9 !important;
+  color: #2e7d32 !important;
+  width: 40px !important;
+  height: 40px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 50% !important;
+  font-weight: bold !important;
+  flex-shrink: 0 !important;
+}
+

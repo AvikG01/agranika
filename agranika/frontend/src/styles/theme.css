@@ -1,0 +1,83 @@
+:root {
+  /* ========================================================
+     LUMINA GLOBAL: UNESCO EDUCATION INITIATIVE
+     FUTURISTIC DESIGN TOKENS & SYSTEM SPECIFICATION
+     ======================================================== */
+
+  /* Cosmic Dark Surface Palette */
+  --bg-void: #030611;
+  --bg-deep: #060B18;
+  --bg-surface: #0B1224;
+  --bg-surface-elevated: #111B35;
+  --bg-glass-card: rgba(14, 23, 47, 0.65);
+  --bg-glass-card-hover: rgba(20, 33, 66, 0.85);
+  --bg-glass-modal: rgba(8, 14, 30, 0.94);
+  --bg-glass-nav: rgba(6, 11, 24, 0.88);
+
+  /* Specular Highlight & Glass Borders */
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --border-glass-bright: rgba(255, 255, 255, 0.16);
+  --border-cyan-glow: rgba(0, 240, 255, 0.4);
+  --border-blue-glow: rgba(0, 119, 215, 0.4);
+  --border-emerald-glow: rgba(16, 185, 129, 0.45);
+  --border-gold-glow: rgba(245, 158, 11, 0.45);
+
+  /* Luminous Brand Chromas */
+  --unesco-blue: #0077D7;
+  --unesco-cyan: #00F0FF;
+  --unesco-navy: #002B66;
+  --electric-blue: #3B82F6;
+  --cyber-indigo: #6366F1;
+  --quantum-purple: #8B5CF6;
+  --solar-amber: #F59E0B;
+  --emerald-beacon: #10B981;
+  --neon-rose: #F43F5E;
+
+  /* Typography Colors */
+  --text-white: #FFFFFF;
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --text-accent: #38BDF8;
+  --text-glow-cyan: #00F0FF;
+
+  /* Gradients */
+  --grad-unesco-hero: linear-gradient(135deg, #0077D7 0%, #00F0FF 50%, #6366F1 100%);
+  --grad-cyan-glow: linear-gradient(135deg, #00F0FF 0%, #3B82F6 100%);
+  --grad-emerald-eco: linear-gradient(135deg, #10B981 0%, #00F0FF 100%);
+  --grad-amber-grant: linear-gradient(135deg, #F59E0B 0%, #EF4444 100%);
+  --grad-glass-card: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+  --grad-surface-subtle: linear-gradient(135deg, rgba(14, 23, 47, 0.8) 0%, rgba(8, 14, 30, 0.95) 100%);
+
+  /* Ambient Mesh Radial Glows */
+  --ambient-cyan: radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.15) 0%, transparent 60%);
+  --ambient-unesco: radial-gradient(circle at 10% 20%, rgba(0, 119, 215, 0.12) 0%, transparent 50%);
+  --ambient-emerald: radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+
+  /* Shadows, Depth & Outer Blooms */
+  --shadow-glass: 0 16px 48px -8px rgba(0, 0, 0, 0.6);
+  --shadow-glass-elevated: 0 24px 64px -12px rgba(0, 0, 0, 0.85);
+  --glow-cyan-sm: 0 0 16px rgba(0, 240, 255, 0.35);
+  --glow-cyan-lg: 0 0 35px rgba(0, 240, 255, 0.55);
+  --glow-emerald-sm: 0 0 16px rgba(16, 185, 129, 0.35);
+  --glow-unesco-sm: 0 0 20px rgba(0, 119, 215, 0.4);
+
+  /* Typography Font Families */
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+
+  /* Border Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+
+  /* Fluid Motion Transitions */
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 0.18s var(--ease-smooth);
+  --transition-normal: 0.28s var(--ease-smooth);
+  --transition-bounce: 0.4s var(--ease-spring);
+}
