@@ -6,6 +6,7 @@ const donationSchema = new mongoose.Schema({
   email: { type: String, required: true },
   phone: { type: String, required: true },
   amount: { type: Number, required: true },
+  paymentMethod: { type: String, default: "bKash" },
   gifts: {
     bag: { type: Number, default: 0 },
     pencil: { type: Number, default: 0 },

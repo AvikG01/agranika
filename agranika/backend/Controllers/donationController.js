@@ -3,21 +3,25 @@ import Donation from "../Models/Donation.js";
 // Create donation (Login Required)
 export const createDonation = async (req, res) => {
   try {
-    
-    const { name, phone, amount, gifts } = req.body;
+    const { name, phone, amount, gifts, paymentMethod } = req.body;
 
-    
     if (!req.user) {
       return res.status(401).json({ message: "Access denied. Please login to donate." });
     }
 
+    const numericAmount = Number(amount);
+    if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
+      return res.status(400).json({ message: "Donation amount must be greater than zero." });
+    }
+
     const donationData = {
       name,
-      email: req.user.email, 
+      email: req.user.email,
       phone,
-      amount,
+      amount: numericAmount,
+      paymentMethod: paymentMethod || "bKash",
       gifts,
-      userId: req.user.id,   
+      userId: req.user.id,
     };
 
     const donation = new Donation(donationData);

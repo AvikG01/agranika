@@ -48,27 +48,20 @@ export const signup = async (req, res) => {
 export const login = async (req, res) => {
   try {
     const { email, password } = req.body;
-    console.log("--- Login Attempt ---");
-    console.log("Email:", email);
 
     const user = await User.findOne({ email });
     if (!user) {
-      console.log("User not found in DB");
       return res.status(404).json({ message: "User not found" });
     }
 
-    
     const isPassEqual = await comparePassword(password, user.password);
-    console.log("Entered Password:", password);
-    console.log("DB Hashed Password:", user.password);
-    console.log("Match Status:", isPassEqual);
 
     if (!isPassEqual) {
       return res.status(400).json({ message: "Wrong password" });
     }
 
     const token = jwt.sign(
-      { id: user._id, email: user.email,role: user.role },
+      { id: user._id, email: user.email, role: user.role },
       process.env.JWT_SECRET,
       { expiresIn: "1h" }
     );
@@ -76,7 +69,7 @@ export const login = async (req, res) => {
     res.cookie("token", token, {
       maxAge: lifetime,
       httpOnly: true,
-      secure: false, 
+      secure: false,
       sameSite: "lax",
       path: "/",
     });
@@ -86,6 +79,7 @@ export const login = async (req, res) => {
       _id: user._id,
       name: user.name,
       email: user.email,
+      phone: user.phone,
       role: user.role,
       token,
     });

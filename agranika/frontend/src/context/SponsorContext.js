@@ -1,5 +1,5 @@
 import React, { createContext, useState, useContext, useEffect, useCallback } from "react";
-import { adminApi } from "../api/adminApi";
+import { sponsorApi } from "../api/sponsorApi";
 
 export const SponsorContext = createContext(null);
 
@@ -51,22 +51,16 @@ export const SponsorProvider = ({ children }) => {
     }
   }, []);
 
-  // Asynchronous reconciliation with MongoDB ledger if authorized
+  // Asynchronous reconciliation with MongoDB ledger
   const syncWithServer = useCallback(async () => {
-    const token = localStorage.getItem("token") || localStorage.getItem("lumina_token");
-    if (!token) return;
-
     setIsSyncing(true);
     try {
-      const data = await adminApi.getStats();
-      if (data && data.stats) {
-        const total = Number(data.stats.totalChildren) || DEFAULT_UNSPONSORED;
-        const sponsored = Number(data.stats.sponsoredChildrenCount) || 0;
-        const calculatedRemaining = Math.max(0, total - sponsored);
-        setUnsponsored(calculatedRemaining);
+      const data = await sponsorApi.getSummary();
+      if (data && typeof data.remaining === "number") {
+        setUnsponsored(Math.max(0, data.remaining));
       }
     } catch {
-      // Silently keep current local state if stats are inaccessible (non-admin or offline)
+      // Silently keep current local state if server is offline
     } finally {
       setIsSyncing(false);
     }

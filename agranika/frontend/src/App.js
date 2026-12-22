@@ -56,7 +56,7 @@ function LuminaApp() {
       case "donate":
         return (
           <RouteGuard routeKey="donate" onOpenAuth={() => setAuthModalOpen(true)} navigateTo={navigateTo}>
-            <DonatePortal onOpenAuth={() => setAuthModalOpen(true)} showToast={showToast} />
+            <DonatePortal pageParams={pageParams} onOpenAuth={() => setAuthModalOpen(true)} showToast={showToast} />
           </RouteGuard>
         );
       case "profile":

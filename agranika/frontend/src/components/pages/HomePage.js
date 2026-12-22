@@ -316,7 +316,7 @@ export function HomePage({ navigateTo, onOpenAuth }) {
                 </div>
               </div>
               <button
-                onClick={() => navigateTo("donate")}
+                onClick={() => navigateTo("donate", { amount: simulatedGrant })}
                 className="btn-primary"
                 style={{ padding: "12px 24px", fontSize: "0.92rem" }}
               >
