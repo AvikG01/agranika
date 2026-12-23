@@ -8,7 +8,7 @@ import {
   ArrowRight
 } from "lucide-react";
 
-export function DonatePortal({ onOpenAuth, showToast }) {
+export function DonatePortal({ pageParams, onOpenAuth, showToast }) {
   const { isAuthenticated, user } = useAuth();
 
   const [baseAmount, setBaseAmount] = useState(2500);
@@ -30,6 +30,18 @@ export function DonatePortal({ onOpenAuth, showToast }) {
   const [showHistory, setShowHistory] = useState(false);
   const [historyList, setHistoryList] = useState([]);
   const [historyLoading, setHistoryLoading] = useState(false);
+
+  useEffect(() => {
+    if (pageParams?.amount) {
+      const preset = Number(pageParams.amount);
+      if ([500, 2500, 5000].includes(preset)) {
+        setBaseAmount(preset);
+        setCustomAmount("");
+      } else if (preset > 0) {
+        setCustomAmount(String(preset));
+      }
+    }
+  }, [pageParams]);
 
   useEffect(() => {
     if (user?.name) {

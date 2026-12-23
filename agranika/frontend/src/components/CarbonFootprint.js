@@ -13,7 +13,11 @@ export const CarbonFootprintDisplay = () => {
 
   useEffect(() => {
     const calculateFootprint = () => {
-      if (typeof window !== "undefined" && window.performance) {
+      if (
+        typeof window !== "undefined" &&
+        window.performance &&
+        typeof window.performance.getEntriesByType === "function"
+      ) {
         const resources = window.performance.getEntriesByType("resource") || [];
         const totalBytes = resources.reduce(
           (acc, res) => acc + (res.transferSize || 0),

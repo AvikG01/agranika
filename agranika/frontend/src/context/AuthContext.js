@@ -76,6 +76,7 @@ export const AuthProvider = ({ children }) => {
         _id: data._id,
         name: data.name,
         email: data.email,
+        phone: data.phone || "",
         role: data.role || "user",
       };
       persistCredentials(userProfile, data.token);
